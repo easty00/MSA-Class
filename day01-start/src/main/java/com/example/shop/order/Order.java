@@ -28,11 +28,36 @@ public class Order {
     private Long id;
 
     // TODO 2-1-1. 주문한 회원: Member를 @ManyToOne(지연 로딩)으로 참조한다. 컬럼 이름 member_id
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "member_id", nullable = false)
+    private Member member;
 
     // TODO 2-1-2. 주문한 상품: Product를 @ManyToOne(지연 로딩)으로 참조한다. 컬럼 이름 product_id
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
 
     // TODO 2-1-3. 수량(quantity), 총액(totalPrice), 주문 시각(createdAt) 필드를 만든다
+    @Column(nullable = false)
+    private int quantity;
+
+    @Column(nullable = false)
+    private int totalPrice;
+
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
 
     // TODO 2-1-4. 정적 생성 메서드 of(member, product, quantity)
     //               총액 = 상품 가격 × 수량, 주문 시각 = 지금
+
+    public static Order of (Member member, Product product, int quantity) {
+
+        Order order = new Order();
+        order.member = member;
+        order.product = product;
+        order.quantity = quantity;
+        order.totalPrice = product.getPrice() * quantity;
+        order.createdAt = LocalDateTime.now();
+        return order;
+    }
 }
