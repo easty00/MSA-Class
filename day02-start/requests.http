@@ -18,7 +18,7 @@ Content-Type: application/json
 }
 
 ### 주문 생성
-POST http://localhost:8080/orders
+POST http://localhost:8081/orders
 Content-Type: application/json
 
 {
@@ -28,7 +28,7 @@ Content-Type: application/json
 }
 
 ### 회원별 주문 조회
-GET http://localhost:8080/orders?memberId=1
+GET http://localhost:8081/orders?memberId=1
 
 ### 회원의 주문 내역 (회원 API, 실습 B-1 에서 만든다)
 GET http://localhost:8080/members/1/orders
