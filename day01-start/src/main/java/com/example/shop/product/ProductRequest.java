@@ -7,5 +7,6 @@ import jakarta.validation.constraints.NotBlank;
 public record ProductRequest(
         @NotBlank String name,
         @Min(0) int price,
-        @Min(0) int stock) {
+        @Min(0) int stock,
+        @NotBlank String origin) {
 }

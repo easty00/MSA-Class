@@ -23,10 +23,10 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         memberRepository.save(Member.of("user@example.com", passwordEncoder.encode("password1234"), "홍길동"));
         productRepository.saveAll(List.of(
-                Product.of("기계식 키보드", 89000, 1000000),
-                Product.of("무선 마우스", 35000, 500),
-                Product.of("27인치 모니터", 320000, 100),
-                Product.of("USB-C 허브", 42000, 300),
-                Product.of("노트북 거치대", 28000, 10)));
+                Product.of("기계식 키보드", 89000, 1000000, "액토"),
+                Product.of("무선 마우스", 35000, 500, "기가바이트"),
+                Product.of("27인치 모니터", 320000, 100, "HP"),
+                Product.of("USB-C 허브", 42000, 300, "삼성"),
+                Product.of("노트북 거치대", 28000, 10, "다이소")));
     }
 }

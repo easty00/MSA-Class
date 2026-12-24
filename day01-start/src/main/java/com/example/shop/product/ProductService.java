@@ -27,7 +27,7 @@ public class ProductService {
 
     @Transactional
     public ProductResponse register(ProductRequest req) {
-        Product product = Product.of(req.name(), req.price(), req.stock());
+        Product product = Product.of(req.name(), req.price(), req.stock(), req.origin());
         return ProductResponse.from(productRepository.save(product));
     }
 }

@@ -31,11 +31,15 @@ public class Product {
     @Column(nullable = false)
     private int stock;
 
-    public static Product of(String name, int price, int stock) {
+    @Column(nullable = false)
+    private String origin;
+
+    public static Product of(String name, int price, int stock, String origin) {
         Product product = new Product();
         product.name = name;
         product.price = price;
         product.stock = stock;
+        product.origin = origin;
         return product;
     }
 
