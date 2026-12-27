@@ -24,7 +24,7 @@ spring:
     open-in-view: false
 
 # TODO B2-2. (실습 B) 주문 서비스의 주소를 shop.order-service.url 에 적는다
-# 모놀리식의 주소. 컨테이너 안에서 부르므로 compose 의 서비스 이름을 쓴다
+# Order Service의 주소. 컨테이너 안에서 부르므로 compose 의 서비스 이름을 쓴다
 shop:
   order-service:
     url: http://order-service:8081

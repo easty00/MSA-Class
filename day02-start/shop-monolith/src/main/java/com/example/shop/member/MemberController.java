@@ -2,6 +2,9 @@ package com.example.shop.member;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,5 +33,11 @@ public class MemberController {
         return memberService.get(id);
     }
 
-    // TODO B2-5-2. (실습 B-1) GET /members/{id}/orders 를 만든다. memberService.orders(id) 를 돌려준다
+    // TODO B2-5-2. (실습 B-1) GET /members/{id}/orders 를 만든다. 
+    // memberService.orders(id) 를 돌려준다
+    @GetMapping("/{id}/orders")
+    public List<OrderSummary> orders(@PathVariable Long id) {
+        return memberService.orders(id);
+    }
+
 }
