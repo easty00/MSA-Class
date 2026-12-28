@@ -5,6 +5,16 @@ spring:
         gateway:
             server:
                 webflux:
+                    httpclient:
+                        connect-timeout: 2000
+                        response-timeout: 5s
+                    globalcors:
+                        cors-configurations:
+                            '[/**]':
+                                allowedOrigins: "http://localhost:3000"
+                                allowedMethods: [GET, POST, PATCH, OPTIONS]
+                                allowedHeaders: "*"
+                                exposedHeaders: [X-Served-By, X-Gateway]
                     default-filters:
                         - AddResponseHeader=X-Gateway, gateway-service
                     routes:

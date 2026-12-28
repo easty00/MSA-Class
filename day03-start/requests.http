@@ -75,3 +75,16 @@ GET {{gw}}/members/1/orders
 
 ### 게이트웨이에 등록된 라우트 보기
 GET {{gw}}/actuator/gateway/routes
+
+### CORS ① 허락한 출처
+GET {{gw}}/products
+Origin: http://localhost:3000
+
+### CORS ② 사전 요청 (preflight)
+OPTIONS {{gw}}/orders
+Origin: http://localhost:3000
+Access-Control-Request-Method: POST
+
+### CORS ③ 허락 안 한 출처
+GET {{gw}}/products
+Origin: http://localhost:5173
