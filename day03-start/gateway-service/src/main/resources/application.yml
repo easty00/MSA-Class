@@ -1,5 +1,27 @@
 server:
     port: 8000
 spring:
+    cloud:
+        gateway:
+            server:
+                webflux:
+                    routes:
+                        - id: order-route
+                          uri: http://order-service:8081
+                          predicates:
+                            - Path=/orders/**
+                        - id: monolith-route
+                          uri: http://shop-monolith:8080
+                          predicates:
+                            - Path=/**
     application:
         name: gateway-service
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: gateway
+    endpoint:
+        gateway:
+            access: read-only
