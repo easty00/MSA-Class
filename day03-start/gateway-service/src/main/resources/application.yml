@@ -5,11 +5,22 @@ spring:
         gateway:
             server:
                 webflux:
+                    default-filters:
+                        - AddResponseHeader=X-Gateway, gateway-service
                     routes:
                         - id: order-route
                           uri: http://order-service:8081
                           predicates:
                             - Path=/orders/**
+                          filters:
+                            - AddRequestHeader=X-From-Gateway, true
+                        - id: order-v1-route
+                          uri: http://order-service:8081
+                          predicates:
+                            - Path=/v1/orders/**
+                          filters:
+                            - RewritePath=/v1/?(?<segment>.*), /$\{segment}
+                            - AddRequestHeader=X-From-Gateway, true
                         - id: monolith-route
                           uri: http://shop-monolith:8080
                           predicates:

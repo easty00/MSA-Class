@@ -31,6 +31,19 @@ Content-Type: application/json
   "quantity": 2
 }
 
+### 8081로 바로 주문 생성
+POST http://localhost:8081/orders
+Content-Type: application/json
+
+{
+  "memberId": 1,
+  "productId": 1,
+  "quantity": 1
+}
+
+### 8081로 바로 주문 조회
+GET http://localhost:8081/orders?memberId=1
+
 ### 없는 회원으로 주문 → 404 (주문 서비스가 모놀리식에 물어서 막는다) (게이트웨이 → 주문서비스)
 POST {{gw}}/orders
 Content-Type: application/json
@@ -53,6 +66,9 @@ Content-Type: application/json
 
 ### 회원별 주문 조회 (주문 서비스) (게이트웨이 → 주문서비스)
 GET {{gw}}/orders?memberId=1
+
+### v1 회원별 주문 조회
+GET {{gw}}/v1/orders?memberId=1
 
 ### 회원의 주문 내역 (회원 API, 실습 B-1 에서 만든다. 모놀리식이 주문 서비스에 물어서 돌려준다) (게이트웨이 → 모놀리식 → 주문서비스)
 GET {{gw}}/members/1/orders
