@@ -2,6 +2,17 @@ server:
     port: 8000
 spring:
     cloud:
+        discovery:
+            client:
+                simple:
+                    instances:
+                        order-service:
+                            - uri: http://order-service:8081
+                            - uri: http://order-service-2:8081
+        loadbalancer:
+            configurations: health-check
+            health-check:
+                interval: 5s
         gateway:
             server:
                 webflux:
@@ -18,14 +29,22 @@ spring:
                     default-filters:
                         - AddResponseHeader=X-Gateway, gateway-service
                     routes:
-                        - id: order-route
-                          uri: http://order-service:8081
+                        - id: order-route-1
+                          uri: lb://order-service
                           predicates:
                             - Path=/orders/**
+                            # - Weight=order-group, 5
                           filters:
                             - AddRequestHeader=X-From-Gateway, true
+                        # - id: order-route-2
+                        #   uri: http://order-service-2:8081
+                        #   predicates:
+                        #     - Path=/orders/**
+                        #     - Weight=order-group, 5
+                        #   filters:
+                        #     - AddRequestHeader=X-From-Gateway, true
                         - id: order-v1-route
-                          uri: http://order-service:8081
+                          uri: lb://order-service
                           predicates:
                             - Path=/v1/orders/**
                           filters:
