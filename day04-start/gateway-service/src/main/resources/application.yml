@@ -75,7 +75,7 @@ management:
 eureka:
   client:
     service-url:
-      defaultZone: http://service-discovery:8761/eureka
+      defaultZone: http://service-discovery:8761/eureka,http://service-discovery-2:8761/eureka
   instance:
     # 나를 부를 때 쓰는 설정
     prefer-ip-address: true

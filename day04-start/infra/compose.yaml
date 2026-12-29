@@ -38,10 +38,26 @@ services:
   # TODO D4-1. (실습 A-1) discovery-service 를 더한다. build ../discovery-service, 포트 "8761:8761", mem_limit 512m
   service-discovery:
     build: ../service-discovery
+    hostname: service-discovery
     ports: ["8761:8761"]
+    environment:
+      EUREKA_HOSTNAME: service-discovery
+      EUREKA_PEER_MODE: "true"
+      EUREKA_PEERS: http://service-discovery-2:8761/eureka
     cpus: 1.0
     mem_limit: 512m
 
+  service-discovery-2:
+    build: ../service-discovery
+    hostname: service-discovery-2
+    ports: ["8762:8761"]
+    environment:
+      EUREKA_HOSTNAME: service-discovery-2
+      EUREKA_PEER_MODE: "true"
+      EUREKA_PEERS: http://service-discovery:8761/eureka
+    cpus: 1.0
+    mem_limit: 512m
+    
   # 모놀리식(회원·상품). ../shop-monolith/Dockerfile 로 이미지를 만든다
   shop-monolith:
     build: ../shop-monolith
