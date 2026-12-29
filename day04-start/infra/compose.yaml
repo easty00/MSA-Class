@@ -36,6 +36,11 @@ services:
     mem_limit: 512m
 
   # TODO D4-1. (실습 A-1) discovery-service 를 더한다. build ../discovery-service, 포트 "8761:8761", mem_limit 512m
+  service-discovery:
+    build: ../service-discovery
+    ports: ["8761:8761"]
+    cpus: 1.0
+    mem_limit: 512m
 
   # 모놀리식(회원·상품). ../shop-monolith/Dockerfile 로 이미지를 만든다
   shop-monolith:
@@ -77,7 +82,7 @@ services:
   gateway-service:
     build: ../gateway-service
     ports: ["8000:8000"]
-    depends_on: [shop-monolith, order-service, order-service-2]
+    depends_on: [service-discovery]
     cpus: 1.0
     mem_limit: 512m
 

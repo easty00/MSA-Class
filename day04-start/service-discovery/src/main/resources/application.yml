@@ -1,0 +1,13 @@
+server:
+    port: 8761
+
+spring:
+    application:
+        name: service-discovery
+
+eureka:
+    client:
+        # 자기 자신도 유레카에 등록할건지
+        register-with-eureka: false
+        # 남의 주소를 받아올건지
+        fetch-registry: false

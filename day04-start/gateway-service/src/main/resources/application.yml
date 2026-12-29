@@ -72,3 +72,10 @@ management:
       access: read-only
 
 # TODO D4-3. (실습 A-2) Eureka 에 등록한다. eureka.client.service-url.defaultZone: http://discovery-service:8761/eureka, eureka.instance.prefer-ip-address: true
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-discovery:8761/eureka
+  instance:
+    # 나를 부를 때 쓰는 설정
+    prefer-ip-address: true
