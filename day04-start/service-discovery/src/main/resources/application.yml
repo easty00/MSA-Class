@@ -11,3 +11,7 @@ eureka:
         register-with-eureka: false
         # 남의 주소를 받아올건지
         fetch-registry: false
+    server:
+        eviction-interval-timer-in-ms: 5000
+        response-cache-update-interval-ms: 5000
+        expected-client-renewal-interval-seconds: 5
