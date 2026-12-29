@@ -24,6 +24,7 @@ ext{
 dependencies {
     // TODO D4-2. (실습 A-2) Eureka 클라이언트(org.springframework.cloud:spring-cloud-starter-netflix-eureka-client)를 넣는다. 게이트웨이가 아니면 Spring Cloud BOM 도 넣는다
     implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-validation'

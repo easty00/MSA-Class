@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 
 // 모놀리식의 회원 API 를 호출한다
 // TODO D4-5. (실습 A-4) common/RestClientConfig 에 @LoadBalanced 빌더를 만들고, 생성자에서 @LoadBalanced RestClient.Builder 로 받는다
@@ -14,7 +15,7 @@ public class MemberClient {
 
     private final RestClient restClient;
 
-    public MemberClient(RestClient.Builder builder,
+    public MemberClient(@LoadBalanced RestClient.Builder builder,
                         @Value("${shop.shop-monolith.url}") String baseUrl) {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
