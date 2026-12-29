@@ -29,8 +29,6 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     // lb://서비스이름 으로 여러 인스턴스 가운데 하나를 고른다
     implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
-    // 헬스 체크를 보낼 때 쓰는 WebClient. Boot 4 부터 따로 넣어야 한다 (없으면 헬스 체크가 돌지 않아 503)
-    implementation 'org.springframework.boot:spring-boot-starter-webclient'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
